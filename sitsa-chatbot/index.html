@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Чат-бот поддержки веломастерской «Спица»: цены, запись, сроки ремонта.">
+  <meta name="theme-color" content="#14213d">
+  <title>Спица — чат поддержки веломастерской</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <header class="app__header">
+      <div class="wheel" aria-hidden="true"></div>
+      <div class="app__brand">
+        <h1 class="app__title">Спица</h1>
+        <p class="app__subtitle">Поддержка веломастерской</p>
+      </div>
+      <span class="badge">бот на связи</span>
+    </header>
+
+    <main class="chat">
+      <!-- Окно чата: role="log" сообщает скринридеру о новых сообщениях -->
+      <div class="chat__window" id="chat-window" role="log" aria-live="polite" aria-label="Переписка с ботом" tabindex="0"></div>
+
+      <!-- Быстрые вопросы -->
+      <div class="chips" id="chips" aria-label="Частые вопросы"></div>
+
+      <form class="chat__form" id="chat-form" novalidate>
+        <label class="visually-hidden" for="message-input">Ваше сообщение</label>
+        <input class="chat__input" id="message-input" type="text" name="message"
+               placeholder="Например: сколько стоит ТО?" autocomplete="off" maxlength="300">
+
+        <button class="btn btn--primary" id="send-btn" type="button">Отправить</button>
+        <button class="btn btn--ghost" id="clear-btn" type="button">Очистить чат</button>
+
+        <p class="chat__error" id="form-error" role="alert"></p>
+      </form>
+    </main>
+
+    <noscript>Для работы чата нужно включить JavaScript.</noscript>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
